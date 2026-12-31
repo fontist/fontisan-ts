@@ -1,0 +1,42 @@
+name: Publish to npm
+
+# Trusted publishing (OIDC): requires the owner-side trusted-publisher
+# registration on npmjs.com for package `fontisan-ts`, repository
+# `fontist/fontisan-ts`, workflow `publish.yml`. No API token.
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version to publish (x.y.z)"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.23.1
+          registry-url: https://registry.npmjs.org
+      - name: Stamp the version
+        env:
+          VERSION: ${{ inputs.version }}
+        run: npm version "$VERSION" --no-git-tag-version --allow-same-version
+      - run: npm install --package-lock=false
+      - name: Fetch the shared corpus at CORPUS_REV
+        run: node scripts/corpus-fetch.mjs
+      - name: Build and test
+        run: npm test
+        env:
+          FONTISAN_REQUIRE_CORPUS: '1'
+      - name: Publish
+        run: npm publish --provenance --access public

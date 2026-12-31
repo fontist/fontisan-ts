@@ -4,14 +4,14 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { expect, test } from 'vitest';
 import { Engine, EngineTrapError, FontisanError as SrcFontisanError, Op, unpackRows } from '../src/engine.js';
-import { ENGINE_REV, FontisanError, IntegrityError, UnsupportedError, WASM_SHA256, load } from 'fontisan-ts-placeholder';
+import { ENGINE_REV, FontisanError, IntegrityError, UnsupportedError, WASM_SHA256, load } from 'fontisan-ts';
 
 const root = new URL('..', import.meta.url);
 const vendor = (f: string) => new URL(`vendor/${f}`, root);
 
-test('loads the vendored engine at ABI 2', async () => {
+test('loads the vendored engine at ABI 3', async () => {
   const fontisan = await load();
-  expect(fontisan.abiVersion).toBe(2);
+  expect(fontisan.abiVersion).toBe(3);
 });
 
 test('provenance, pin and compiled checksum agree', () => {
@@ -53,7 +53,7 @@ test('an unreadable font is a FontisanError, and the instance stays usable', asy
     expect((err as FontisanError).status).toBe(9);
     expect((err as FontisanError).errorClass).toMatch(/Error$/);
   }
-  expect(fontisan.abiVersion).toBe(2);
+  expect(fontisan.abiVersion).toBe(3);
 });
 
 test('a large input grows the scratch region and errors cleanly', async () => {

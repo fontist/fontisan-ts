@@ -23,6 +23,11 @@ export CARGO_PROFILE_RELEASE_OPT_LEVEL=s CARGO_PROFILE_RELEASE_LTO=true \
 mkdir -p "$here/vendor"
 cp "$CARGO_TARGET_DIR/wasm32-unknown-unknown/release/fontisan.wasm" "$here/vendor/fontisan.wasm"
 sha="$(shasum -a 256 "$here/vendor/fontisan.wasm" | cut -d' ' -f1)"
+abi="$(sed -n 's/^#define FONTISAN_ABI_VERSION \([0-9][0-9]*\)u.*/\1/p' "$work/src/crates/fontisan/include/fontisan.h")"
+if [ -z "$abi" ]; then
+  echo "could not read FONTISAN_ABI_VERSION from fontisan.h" >&2
+  exit 1
+fi
 cat > "$here/vendor/BUILT_FROM.json" <<JSON
 {
   "repository": "https://github.com/fontist/fontisan-rs",
@@ -30,7 +35,7 @@ cat > "$here/vendor/BUILT_FROM.json" <<JSON
   "target": "wasm32-unknown-unknown",
   "package": "fontisan-ffi",
   "rustc": "$(rustc --version)",
-  "abi_version": 2,
+  "abi_version": $abi,
   "files": { "fontisan.wasm": "$sha" }
 }
 JSON
