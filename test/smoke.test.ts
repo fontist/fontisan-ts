@@ -8,7 +8,7 @@ import {
   UnsupportedError,
   WASM_SHA256,
   load,
-} from 'fontisan-ts';
+} from 'fontisan';
 
 const wasmUrl = () => new URL('../vendor/fontisan.wasm', import.meta.url);
 const builtFromUrl = () => new URL('../vendor/BUILT_FROM.json', import.meta.url);

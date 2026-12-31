@@ -1,8 +1,8 @@
 name: Publish to npm
 
 # Trusted publishing (OIDC): requires the owner-side trusted-publisher
-# registration on npmjs.com for package `fontisan-ts`, repository
-# `fontist/fontisan-ts`, workflow `publish.yml`. No API token.
+# registration on npmjs.com for package `fontisan`, repository
+# `fontist/fontisan-ts`, workflow `release.yml`. No API token.
 
 on:
   workflow_dispatch:
@@ -43,8 +43,8 @@ jobs:
         env:
           VERSION: ${{ inputs.version }}
         run: |
-          if npm view "fontisan-ts@${VERSION}" version >/dev/null 2>&1; then
-            echo "fontisan-ts@${VERSION} is already published; skipping npm publish"
+          if npm view "fontisan@${VERSION}" version >/dev/null 2>&1; then
+            echo "fontisan@${VERSION} is already published; skipping npm publish"
           else
             npm publish --provenance --access public
           fi
