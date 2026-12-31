@@ -1,9 +1,9 @@
 {
   "repository": "https://github.com/fontist/fontisan-rs",
-  "engine_rev": "517ccdc6f51521d40a23bbb1ff024d7d6c280ec9",
+  "engine_rev": "531aceb05e8b980efe78f6afc6255124b8b9ce9d",
   "target": "wasm32-unknown-unknown",
   "package": "fontisan-ffi",
-  "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
-  "abi_version": 2,
-  "files": { "fontisan.wasm": "fe115cc4fd51c751cb7ced1b696bab7d36c1f42234ebb4103080430d6e4868cb" }
+  "rustc": "rustc 1.101.0 (4fe83d837 2026-12-22)",
+  "abi_version": 3,
+  "files": { "fontisan.wasm": "54f282d349dc0703113c27edeb76ba14b35e5dee3cd4d704c17febd5d6192952" }
 }
