@@ -79,4 +79,19 @@ export class Fontisan {
   auditDir(): never {
     throw new UnsupportedError('auditDir needs a file system; the wasm face serves bytes only');
   }
+
+  /** In the C ABI but not bound by the wasm face in this release. */
+  extract(..._args: unknown[]): never {
+    throw new UnsupportedError('extract is not bound in the wasm face; use the native or ffi tier');
+  }
+
+  /** In the C ABI but not bound by the wasm face in this release. */
+  subset(..._args: unknown[]): never {
+    throw new UnsupportedError('subset is not bound in the wasm face; use the native or ffi tier');
+  }
+
+  /** In the C ABI but not bound by the wasm face in this release. */
+  instance(..._args: unknown[]): never {
+    throw new UnsupportedError('instance is not bound in the wasm face; use the native or ffi tier');
+  }
 }

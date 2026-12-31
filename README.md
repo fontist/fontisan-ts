@@ -46,8 +46,9 @@ still verify the sha256.
 - `IntegrityError`: the wasm artifact does not match the checksum compiled
   into the package (a tampered or stale artifact fails loudly).
 - `UnsupportedError`: the operation is not served by the wasm face. `scan()`
-  and `auditDir()` need a file system and throw this; subset/instance are in
-  the C ABI but are not bound in this release.
+  and `auditDir()` need a file system and throw this; `extract()`, `subset()`
+  and `instance()` are in the C ABI but not bound by the wasm face in this
+  release and throw this too.
 - `FontisanError`: an engine error (`status`, `kind`, and for read/audit
   failures the Ruby surface `errorClass` and `causes`).
 - `EngineTrapError`: the wasm module trapped (a panic cannot unwind on
