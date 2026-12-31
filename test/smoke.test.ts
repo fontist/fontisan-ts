@@ -80,8 +80,11 @@ test('read, convert and glyphIds serve a real font', async (ctx) => {
   }
   const ttf = new Uint8Array(await response.arrayBuffer());
   const fontisan = await load();
-  const [face] = fontisan.read(ttf, { metadata: true }) as Array<{ family_name?: string }>;
-  expect(face.family_name).toMatch(/Source Sans/);
+  const [face] = fontisan.read(ttf, { metadata: true }) as Array<{
+    names?: Array<{ name_id?: number; string?: string }>;
+  }>;
+  const family = face.names?.find((n) => n.name_id === 1)?.string;
+  expect(family).toMatch(/Source Sans/);
 
   const woff2 = fontisan.convert(ttf, 'woff2', 1_700_000_000n);
   expect(new TextDecoder().decode(woff2.subarray(0, 4))).toBe('wOF2');
