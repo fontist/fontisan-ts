@@ -1,0 +1,51 @@
+{
+  "name": "@fontist/fontisan",
+  "version": "0.1.0",
+  "description": "Alias for the fontisan npm package: re-exports the TypeScript/WASM face of the fontisan font engine",
+  "license": "BSD-3-Clause",
+  "type": "module",
+  "engines": {
+    "node": ">=22.23.1"
+  },
+  "main": "./index.node.js",
+  "types": "./index.node.d.ts",
+  "exports": {
+    ".": {
+      "node": {
+        "types": "./index.node.d.ts",
+        "default": "./index.node.js"
+      },
+      "browser": {
+        "types": "./index.browser.d.ts",
+        "default": "./index.browser.js"
+      },
+      "types": "./index.browser.d.ts",
+      "default": "./index.browser.js"
+    }
+  },
+  "files": [
+    "index.node.js",
+    "index.node.d.ts",
+    "index.browser.js",
+    "index.browser.d.ts",
+    "README.md"
+  ],
+  "dependencies": {
+    "fontisan": "0.1.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fontist/fontisan-ts.git"
+  },
+  "keywords": [
+    "font",
+    "opentype",
+    "truetype",
+    "woff2",
+    "wasm",
+    "fontisan"
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
+}
