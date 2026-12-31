@@ -46,12 +46,10 @@ function cases(): Case[] {
   return out;
 }
 
-// The engine does not read these natively (ABI: "dfont / Type 1: serve the file with the Ruby engine"),
-// so the wasm face must answer UnsupportedError for them and for nothing else:
-//  - fonttools-test-dfont: golden is ok; the native engine has no dfont reader yet.
-//  - fonttools-test-t1-pfb: golden is a Ruby error; the native engine reports unsupported for Type 1.
-// A case leaving this list (the engine gaining support) or joining it fails the test below.
-const UNSUPPORTED = new Set(['fonttools-test-dfont', 'fonttools-test-t1-pfb']);
+// Every read/audit case is served by the engine at the pinned rev (dfont is read
+// natively since fontisan-rs#192 gap 5; Type 1 matches the Ruby error surface).
+// Any UnsupportedError fails the test below.
+const UNSUPPORTED = new Set<string>();
 
 const VARIANTS = ['full/lazy', 'full/eager', 'metadata/lazy', 'metadata/eager'];
 const entry = (g: any, key: string) => {
