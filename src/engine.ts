@@ -1,10 +1,10 @@
-// The C ABI of fontisan-rs (`fontisan-ffi`, ABI 2) driven through a wasm32-unknown-unknown module.
+// The C ABI of fontisan-rs (`fontisan-ffi`, ABI 3) driven through a wasm32-unknown-unknown module.
 // The module exports no allocator, so the host owns a scratch region it carves out with
 // `memory.grow`; engine-allocated result blocks are released with `fontisan_result_free`.
 // wasm32 pointers are 32 bits: fontisan_request is 32 bytes, fontisan_result is 48.
 
 export const MAGIC = 0x4e415346;
-export const ABI_VERSION = 2;
+export const ABI_VERSION = 3;
 
 export const Op = {
   CONVERT: 1,
