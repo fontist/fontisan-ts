@@ -39,8 +39,15 @@ jobs:
         run: npm test
         env:
           FONTISAN_REQUIRE_CORPUS: '1'
-      - name: Publish
-        run: npm publish --provenance --access public
+      - name: Publish (skip when the version is already on npm)
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          if npm view "fontisan-ts@${VERSION}" version >/dev/null 2>&1; then
+            echo "fontisan-ts@${VERSION} is already published; skipping npm publish"
+          else
+            npm publish --provenance --access public
+          fi
 
   github-release:
     needs: publish
