@@ -23,6 +23,11 @@ jobs:
         run: npm test
         env:
           FONTISAN_REQUIRE_CORPUS: '1'
+      - name: Verify the @fontist/fontisan alias package
+        run: |
+          npm pack --dry-run
+          (cd alias/fontisan && npm pack --dry-run)
+          node scripts/test-alias.mjs
 
   browser:
     runs-on: ubuntu-latest

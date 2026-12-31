@@ -20,6 +20,15 @@ Part of [fontist/fontisan#165](https://github.com/fontist/fontisan/issues/165).
 npm install fontisan
 ```
 
+To use the scoped alias package that re-exports the same API, install
+`@fontist/fontisan` instead (it depends on the exact `fontisan` version):
+
+```sh
+npm install @fontist/fontisan
+```
+
+See [RELEASING.md](RELEASING.md) for the release process of both packages.
+
 ## Usage
 
 The package has a `node` export condition (reads the vendored wasm from disk)

@@ -1,8 +1,10 @@
 name: Publish to npm
 
 # Trusted publishing (OIDC): requires the owner-side trusted-publisher
-# registration on npmjs.com for package `fontisan`, repository
-# `fontist/fontisan-ts`, workflow `release.yml`. No API token.
+# registrations on npmjs.com for packages `fontisan` and `@fontist/fontisan`,
+# repository `fontist/fontisan-ts`, workflow `release.yml`. No API token.
+# The alias package `@fontist/fontisan` re-exports `fontisan` and depends on the
+# exact same version; both are stamped and published together.
 
 on:
   workflow_dispatch:
@@ -28,10 +30,13 @@ jobs:
           node-version: 22.23.1
       - name: Upgrade npm for OIDC trusted publishing (npm >= 11.5.1)
         run: npm install -g npm@11.21.3
-      - name: Stamp the version
+      - name: Stamp the version (fontisan and @fontist/fontisan)
         env:
           VERSION: ${{ inputs.version }}
-        run: npm version "$VERSION" --no-git-tag-version --allow-same-version
+        run: |
+          npm version "$VERSION" --no-git-tag-version --allow-same-version
+          node -e 'const fs=require("node:fs"); const v=process.env.VERSION; const p="alias/fontisan/package.json"; const j=JSON.parse(fs.readFileSync(p,"utf8")); j.version=v; j.dependencies={...(j.dependencies||{}), fontisan:v}; fs.writeFileSync(p, JSON.stringify(j,null,2)+"\n");'
+          grep -q '"fontisan": "'"$VERSION"'"' alias/fontisan/package.json
       - run: npm install --package-lock=false
       - name: Fetch the shared corpus at CORPUS_REV
         run: node scripts/corpus-fetch.mjs
@@ -39,7 +44,12 @@ jobs:
         run: npm test
         env:
           FONTISAN_REQUIRE_CORPUS: '1'
-      - name: Publish (skip when the version is already on npm)
+      - name: Verify the alias package
+        run: |
+          npm pack --dry-run
+          (cd alias/fontisan && npm pack --dry-run)
+          node scripts/test-alias.mjs
+      - name: Publish fontisan and @fontist/fontisan (skip when already on npm)
         env:
           VERSION: ${{ inputs.version }}
         run: |
@@ -47,6 +57,11 @@ jobs:
             echo "fontisan@${VERSION} is already published; skipping npm publish"
           else
             npm publish --provenance --access public
+          fi
+          if npm view "@fontist/fontisan@${VERSION}" version >/dev/null 2>&1; then
+            echo "@fontist/fontisan@${VERSION} is already published; skipping npm publish"
+          else
+            (cd alias/fontisan && npm publish --provenance --access public)
           fi
 
   github-release:
