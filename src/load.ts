@@ -13,14 +13,20 @@ export class IntegrityError extends Error {
   }
 }
 
+/** A fresh ArrayBuffer-backed view (WebCrypto and WebAssembly accept only ArrayBuffer, not SharedArrayBuffer). */
+function bufferView(bytes: Uint8Array): Uint8Array<ArrayBuffer> {
+  const copy = new Uint8Array(bytes.byteLength);
+  copy.set(bytes);
+  return copy;
+}
+
 /** Lowercase hex SHA-256 of a byte buffer. */
 export async function sha256Hex(bytes: Uint8Array): Promise<string> {
   const subtle = globalThis.crypto?.subtle;
   if (!subtle) {
     throw new Error('fontisan-ts: SHA-256 verification needs WebCrypto (crypto.subtle); serve the page from localhost or HTTPS');
   }
-  const data = bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength);
-  const digest = await subtle.digest('SHA-256', data);
+  const digest = await subtle.digest('SHA-256', bufferView(bytes));
   return Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, '0')).join('');
 }
 
@@ -28,5 +34,5 @@ export async function sha256Hex(bytes: Uint8Array): Promise<string> {
 export async function compileVerified(bytes: Uint8Array): Promise<Fontisan> {
   const actual = await sha256Hex(bytes);
   if (actual !== WASM_SHA256) throw new IntegrityError(WASM_SHA256, actual);
-  return new Fontisan(new Engine(await WebAssembly.compile(bytes)));
+  return new Fontisan(new Engine(await WebAssembly.compile(bufferView(bytes))));
 }

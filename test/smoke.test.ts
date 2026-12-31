@@ -36,7 +36,9 @@ test('a tampered artifact fails loudly', async () => {
   await expect(load({ wasmUrl: tampered })).rejects.toBeInstanceOf(IntegrityError);
   URL.revokeObjectURL(tampered);
 
-  const stale = new Uint8Array([...await (await fetch(wasmUrl())).arrayBuffer(), 0]);
+  const fresh = new Uint8Array(await (await fetch(wasmUrl())).arrayBuffer());
+  const stale = new Uint8Array(fresh.length + 1);
+  stale.set(fresh);
   const staleUrl = URL.createObjectURL(new Blob([stale], { type: 'application/wasm' }));
   await expect(load({ wasmUrl: staleUrl })).rejects.toBeInstanceOf(IntegrityError);
   URL.revokeObjectURL(staleUrl);
