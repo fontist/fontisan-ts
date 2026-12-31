@@ -34,10 +34,13 @@ test('a tampered artifact fails loudly', async () => {
   await expect(load({ wasmPath: stale })).rejects.toBeInstanceOf(IntegrityError);
 });
 
-test('file-system ops are an explicit unsupported result', async () => {
+test('file-system and unbound ops are an explicit unsupported result', async () => {
   const fontisan = await load();
   expect(() => fontisan.scan()).toThrow(UnsupportedError);
   expect(() => fontisan.auditDir()).toThrow(UnsupportedError);
+  expect(() => fontisan.extract()).toThrow(UnsupportedError);
+  expect(() => fontisan.subset()).toThrow(UnsupportedError);
+  expect(() => fontisan.instance()).toThrow(UnsupportedError);
 });
 
 test('an unreadable font is a FontisanError, and the instance stays usable', async () => {
