@@ -1,4 +1,4 @@
-# fontisan-ts
+# fontisan
 
 TypeScript/JavaScript face of the [fontisan](https://github.com/fontist/fontisan)
 font engine: a checksum-verified `wasm32-unknown-unknown` build of
@@ -17,7 +17,7 @@ Part of [fontist/fontisan#165](https://github.com/fontist/fontisan/issues/165).
 ## Install
 
 ```sh
-npm install fontisan-ts
+npm install fontisan
 ```
 
 ## Usage
@@ -26,7 +26,7 @@ The package has a `node` export condition (reads the vendored wasm from disk)
 and a `browser` export condition (fetches it); both expose the same API.
 
 ```ts
-import { load } from 'fontisan-ts';
+import { load } from 'fontisan';
 
 const fontisan = await load(); // verifies vendor/fontisan.wasm against the compiled-in sha256
 

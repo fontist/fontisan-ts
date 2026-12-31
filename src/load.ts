@@ -24,7 +24,7 @@ function bufferView(bytes: Uint8Array): Uint8Array<ArrayBuffer> {
 export async function sha256Hex(bytes: Uint8Array): Promise<string> {
   const subtle = globalThis.crypto?.subtle;
   if (!subtle) {
-    throw new Error('fontisan-ts: SHA-256 verification needs WebCrypto (crypto.subtle); serve the page from localhost or HTTPS');
+    throw new Error('fontisan: SHA-256 verification needs WebCrypto (crypto.subtle); serve the page from localhost or HTTPS');
   }
   const digest = await subtle.digest('SHA-256', bufferView(bytes));
   return Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, '0')).join('');

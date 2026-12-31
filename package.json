@@ -1,5 +1,5 @@
 {
-  "name": "fontisan-ts",
+  "name": "fontisan",
   "version": "0.1.0",
   "description": "TypeScript/JavaScript face of the fontisan font engine: a checksum-verified wasm32 build of fontisan-rs for Node.js and browsers",
   "license": "BSD-3-Clause",

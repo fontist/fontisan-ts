@@ -5,7 +5,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { expect, test } from 'vitest';
-import { FontisanError, UnsupportedError, load } from 'fontisan-ts';
+import { FontisanError, UnsupportedError, load } from 'fontisan';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const corpus = process.env.FONTISAN_CORPUS_DIR

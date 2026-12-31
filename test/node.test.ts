@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { expect, test } from 'vitest';
 import { Engine, EngineTrapError, FontisanError as SrcFontisanError, Op, unpackRows } from '../src/engine.js';
-import { ENGINE_REV, FontisanError, IntegrityError, UnsupportedError, WASM_SHA256, load } from 'fontisan-ts';
+import { ENGINE_REV, FontisanError, IntegrityError, UnsupportedError, WASM_SHA256, load } from 'fontisan';
 
 const root = new URL('..', import.meta.url);
 const vendor = (f: string) => new URL(`vendor/${f}`, root);
